@@ -6,7 +6,7 @@ __pycache__/
 .env
 .venv
 
-data/
+/data/
 models/*.pth
 outputs/
 report/*.pdf
