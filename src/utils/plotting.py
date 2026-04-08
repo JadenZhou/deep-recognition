@@ -10,13 +10,21 @@ import os
 import matplotlib.pyplot as plt
 
 
-def plot_loss_curves(train_losses, test_losses, output_path):
+def plot_loss_curves(
+    train_counter,
+    train_losses,
+    test_counter,
+    test_losses,
+    output_path,
+):
     """
-    Plots training and test loss across epochs.
+    Plots training and test loss versus number of training examples seen.
 
     Args:
-        train_losses (list[float]): Training loss values by epoch.
-        test_losses (list[float]): Test loss values by epoch.
+        train_counter (list[int]): Example counts for logged training losses.
+        train_losses (list[float]): Logged batch-level training losses.
+        test_counter (list[int]): Example counts for test evaluations.
+        test_losses (list[float]): Test losses at evaluation points.
         output_path (str): Path to save the plot.
 
     Returns:
@@ -24,15 +32,13 @@ def plot_loss_curves(train_losses, test_losses, output_path):
     """
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
-    epochs = range(1, len(train_losses) + 1)
-
     plt.figure(figsize=(8, 5))
-    plt.plot(epochs, train_losses, marker="o", label="Train Loss")
-    plt.plot(epochs, test_losses, marker="o", label="Test Loss")
-    plt.xlabel("Epoch")
-    plt.ylabel("Loss")
+    plt.plot(train_counter, train_losses, color="blue")
+    plt.scatter(test_counter, test_losses, color="red")
+    plt.xlabel("Number of Training Examples Seen")
+    plt.ylabel("Negative Log Likelihood Loss")
     plt.title("MNIST Training and Test Loss")
-    plt.legend()
+    plt.legend(["Train Loss", "Test Loss"])
     plt.grid(True)
     plt.savefig(output_path, bbox_inches="tight")
     plt.close()
@@ -55,8 +61,8 @@ def plot_accuracy_curves(train_accuracies, test_accuracies, output_path):
     epochs = range(1, len(train_accuracies) + 1)
 
     plt.figure(figsize=(8, 5))
-    plt.plot(epochs, train_accuracies, marker="o", label="Train Accuracy")
-    plt.plot(epochs, test_accuracies, marker="o", label="Test Accuracy")
+    plt.plot(epochs, train_accuracies, marker="o", color="blue", label="Train Accuracy")
+    plt.plot(epochs, test_accuracies, marker="o", color="red", label="Test Accuracy")
     plt.xlabel("Epoch")
     plt.ylabel("Accuracy")
     plt.title("MNIST Training and Test Accuracy")
