@@ -133,7 +133,7 @@ def main(argv):
 
     print(f"Greek class names: {dataset.classes}")
 
-    model = build_greek_network(mnist_model_path, device)
+    model = build_greek_network(mnist_model_path, device, len(dataset.classes))
 
     print("\nModified Greek Network:\n")
     print(model)

@@ -12,7 +12,7 @@ import torch.nn as nn
 from src.models.cnn import CNN
 
 
-def build_greek_network(model_path, device):
+def build_greek_network(model_path, device, num_classes):
     """
     Loads the trained MNIST CNN, freezes its parameters, and replaces the
     final classification layer for 3 Greek letter classes.
@@ -32,6 +32,6 @@ def build_greek_network(model_path, device):
         param.requires_grad = False
 
     # Replace the final classifier with a 3-class output layer.
-    network.fc2 = nn.Linear(50, 3).to(device)
+    network.fc2 = nn.Linear(50, num_classes).to(device)
 
     return network
